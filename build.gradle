@@ -21,6 +21,11 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	
+	//LangChain4j
+	implementation 'dev.langchain4j:langchain4j-spring-boot4-starter:1.25.0-beta35'
+	implementation 'dev.langchain4j:langchain4j-google-ai-gemini-spring-boot4-starter:1.25.0-beta35'
+
 }
 
 tasks.named('test') {
