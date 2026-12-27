@@ -1,4 +1,4 @@
-package com.mjrs.play;
+package com.mjrs.play.domain.service;
 
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;

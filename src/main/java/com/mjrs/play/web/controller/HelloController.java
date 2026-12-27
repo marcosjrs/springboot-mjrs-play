@@ -1,8 +1,10 @@
-package com.mjrs.play;
+package com.mjrs.play.web.controller;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.mjrs.play.domain.service.MjrsPlayAiService;
 
 @RestController
 public class HelloController {
@@ -15,7 +17,7 @@ public class HelloController {
         this.aiService = aiService;
     }
 
-	@GetMapping("/")
+	@GetMapping("/hello")
 	public String hello() {
         // return "Hello World!";
 		return aiService.generateGretting(name);
