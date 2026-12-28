@@ -1,0 +1,25 @@
+package com.mjrs.play.persistence;
+
+import com.mjrs.play.domain.repository.MovieRepository;
+import com.mjrs.play.persistence.crud.CrudMovieEntity;
+import com.mjrs.play.domain.dto.MovieDto;
+import com.mjrs.play.persistence.mapper.MovieMapper;
+import java.util.List;
+
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class MovieEntityRepository implements MovieRepository {
+    private final CrudMovieEntity crudMovieEntity;
+    private final MovieMapper movieMapper;
+
+    public MovieEntityRepository(CrudMovieEntity crudMovieEntity, MovieMapper movieMapper) {
+        this.crudMovieEntity = crudMovieEntity;
+        this.movieMapper = movieMapper;
+    }
+
+    @Override
+    public List<MovieDto> getAll() {
+        return this.movieMapper.toDto(this.crudMovieEntity.findAll());
+    }
+}
