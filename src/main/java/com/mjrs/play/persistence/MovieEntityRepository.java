@@ -1,6 +1,7 @@
 package com.mjrs.play.persistence;
 
 import com.mjrs.play.domain.repository.MovieRepository;
+import com.mjrs.play.domain.exception.MovieAlreadyExistsException;
 import com.mjrs.play.persistence.crud.CrudMovieEntity;
 import com.mjrs.play.persistence.entity.MovieEntity;
 import com.mjrs.play.domain.dto.MovieDto;
@@ -33,6 +34,9 @@ public class MovieEntityRepository implements MovieRepository {
 
     @Override
     public MovieDto save(MovieDto movieDto) {
+        if(this.crudMovieEntity.findFirstByTitle(movieDto.title()) != null) {
+            throw new MovieAlreadyExistsException(movieDto.title());
+        }
         MovieEntity movieEntity = this.movieMapper.toEntity(movieDto);
         movieEntity.setState("D");
 
