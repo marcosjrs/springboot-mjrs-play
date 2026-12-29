@@ -4,6 +4,7 @@ import com.mjrs.play.domain.repository.MovieRepository;
 import com.mjrs.play.persistence.crud.CrudMovieEntity;
 import com.mjrs.play.persistence.entity.MovieEntity;
 import com.mjrs.play.domain.dto.MovieDto;
+import com.mjrs.play.domain.dto.UpdateMovieDto;
 import com.mjrs.play.persistence.mapper.MovieMapper;
 import java.util.List;
 
@@ -37,5 +38,18 @@ public class MovieEntityRepository implements MovieRepository {
 
         MovieEntity savedMovieEntity = this.crudMovieEntity.save(movieEntity);
         return this.movieMapper.toDto(savedMovieEntity);
+    }
+    
+    @Override
+    public MovieDto update(Long id, UpdateMovieDto updateMovieDto) {
+        MovieEntity movieEntity = this.crudMovieEntity.findById(id).orElse(null);
+        if (movieEntity == null) {
+            return null;
+        }
+
+        this.movieMapper.updateEntityFromDto(updateMovieDto, movieEntity);
+        MovieEntity updatedMovieEntity = this.crudMovieEntity.save(movieEntity);
+
+        return this.movieMapper.toDto(updatedMovieEntity);
     }
 }

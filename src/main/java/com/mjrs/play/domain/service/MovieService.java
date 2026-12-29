@@ -2,6 +2,7 @@ package com.mjrs.play.domain.service;
 
 import com.mjrs.play.domain.repository.MovieRepository;
 import com.mjrs.play.domain.dto.MovieDto;
+import com.mjrs.play.domain.dto.UpdateMovieDto;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -24,5 +25,9 @@ public class MovieService {
 
     public MovieDto save(MovieDto movieDto) {
         return movieRepository.save(movieDto);
+    }
+
+    public MovieDto update(Long id, UpdateMovieDto updateMovieDto) {
+        return movieRepository.update(id, updateMovieDto);
     }
 }

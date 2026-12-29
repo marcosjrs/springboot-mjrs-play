@@ -11,8 +11,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.mjrs.play.domain.service.MovieService;
 import com.mjrs.play.domain.dto.MovieDto;
+import com.mjrs.play.domain.dto.UpdateMovieDto;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
+
 
 
 @RestController
@@ -43,6 +46,15 @@ public class MovieController {
     public ResponseEntity<MovieDto> add(@RequestBody MovieDto movieDto) {
         MovieDto savedMovieDto = this.movieService.save(movieDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedMovieDto);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<MovieDto> update(@PathVariable Long id, @RequestBody UpdateMovieDto updateMovieDto) {
+        MovieDto updatedMovieDto = this.movieService.update(id, updateMovieDto);
+        if (updatedMovieDto == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(updatedMovieDto);
     }
     
 }
