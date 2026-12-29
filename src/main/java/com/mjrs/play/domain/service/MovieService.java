@@ -30,4 +30,8 @@ public class MovieService {
     public MovieDto update(Long id, UpdateMovieDto updateMovieDto) {
         return movieRepository.update(id, updateMovieDto);
     }
+
+    public boolean delete(Long id) {
+        return movieRepository.delete(id);
+    }
 }

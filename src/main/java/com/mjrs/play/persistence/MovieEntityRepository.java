@@ -52,4 +52,13 @@ public class MovieEntityRepository implements MovieRepository {
 
         return this.movieMapper.toDto(updatedMovieEntity);
     }
+
+    @Override
+    public boolean delete(Long id) {
+        if (!this.crudMovieEntity.existsById(id)) {
+            return false;
+        }
+        this.crudMovieEntity.deleteById(id);
+        return true;
+    }
 }

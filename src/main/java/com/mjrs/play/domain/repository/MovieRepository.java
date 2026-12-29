@@ -8,4 +8,5 @@ public interface MovieRepository {
     MovieDto getById(Long id);
     MovieDto save(MovieDto movieDto);
     MovieDto update(Long id, UpdateMovieDto updateMovieDto);
+    boolean delete(Long id);
 }
