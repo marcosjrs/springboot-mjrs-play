@@ -2,6 +2,7 @@ package com.mjrs.play.persistence;
 
 import com.mjrs.play.domain.repository.MovieRepository;
 import com.mjrs.play.persistence.crud.CrudMovieEntity;
+import com.mjrs.play.persistence.entity.MovieEntity;
 import com.mjrs.play.domain.dto.MovieDto;
 import com.mjrs.play.persistence.mapper.MovieMapper;
 import java.util.List;
@@ -21,5 +22,11 @@ public class MovieEntityRepository implements MovieRepository {
     @Override
     public List<MovieDto> getAll() {
         return this.movieMapper.toDto(this.crudMovieEntity.findAll());
+    }
+
+    @Override
+    public MovieDto getById(Long id) {
+        MovieEntity movieEntity = this.crudMovieEntity.findById(id).orElse(null);
+        return this.movieMapper.toDto(movieEntity);
     }
 }
