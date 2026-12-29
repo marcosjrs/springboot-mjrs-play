@@ -29,4 +29,13 @@ public class MovieEntityRepository implements MovieRepository {
         MovieEntity movieEntity = this.crudMovieEntity.findById(id).orElse(null);
         return this.movieMapper.toDto(movieEntity);
     }
+
+    @Override
+    public MovieDto save(MovieDto movieDto) {
+        MovieEntity movieEntity = this.movieMapper.toEntity(movieDto);
+        movieEntity.setState("D");
+
+        MovieEntity savedMovieEntity = this.crudMovieEntity.save(movieEntity);
+        return this.movieMapper.toDto(savedMovieEntity);
+    }
 }

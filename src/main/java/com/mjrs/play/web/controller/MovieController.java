@@ -2,6 +2,7 @@ package com.mjrs.play.web.controller;
 
 import java.util.List;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,6 +11,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.mjrs.play.domain.service.MovieService;
 import com.mjrs.play.domain.dto.MovieDto;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @RestController
 @RequestMapping("/movies") 
@@ -34,4 +38,11 @@ public class MovieController {
         }
         return ResponseEntity.ok(movieDto);
     }
+
+    @PostMapping
+    public ResponseEntity<MovieDto> add(@RequestBody MovieDto movieDto) {
+        MovieDto savedMovieDto = this.movieService.save(movieDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedMovieDto);
+    }
+    
 }

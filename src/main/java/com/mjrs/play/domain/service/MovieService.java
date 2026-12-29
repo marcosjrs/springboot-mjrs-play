@@ -21,4 +21,8 @@ public class MovieService {
     public MovieDto getById(Long id) {
         return movieRepository.getById(id);
     }
+
+    public MovieDto save(MovieDto movieDto) {
+        return movieRepository.save(movieDto);
+    }
 }
