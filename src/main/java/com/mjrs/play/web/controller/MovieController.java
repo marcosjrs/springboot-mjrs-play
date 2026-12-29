@@ -3,6 +3,8 @@ package com.mjrs.play.web.controller;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
+import com.mjrs.play.domain.dto.SuggestRequestDto;
+import com.mjrs.play.domain.service.MjrsPlayAiService;
 
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -23,9 +25,11 @@ import org.springframework.web.bind.annotation.PutMapping;
 @RequestMapping("/movies") 
 public class MovieController {
     private final MovieService movieService;
+    private final MjrsPlayAiService aiService;
 
-    public MovieController(MovieService movieService) {
+    public MovieController(MovieService movieService, MjrsPlayAiService mjrsPlayAiService) {
         this.movieService = movieService;
+        this.aiService = mjrsPlayAiService;
     }
     
     @GetMapping
@@ -65,6 +69,12 @@ public class MovieController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/suggest")    
+    public ResponseEntity<String> generateMoviesSuggestion(@RequestBody SuggestRequestDto suggestRequestDto) {
+        String suggestion = this.aiService.generateMoviesSuggestion(suggestRequestDto.userPreferences());
+        return ResponseEntity.ok(suggestion);
     }
     
 }

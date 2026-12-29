@@ -1,6 +1,9 @@
 package com.mjrs.play.domain.service;
 
 import com.mjrs.play.domain.repository.MovieRepository;
+
+import dev.langchain4j.agent.tool.Tool;
+
 import com.mjrs.play.domain.dto.MovieDto;
 import com.mjrs.play.domain.dto.UpdateMovieDto;
 import java.util.List;
@@ -15,6 +18,7 @@ public class MovieService {
         this.movieRepository = movieRepository;
     }
 
+    @Tool("Busca todas las películas que existen dentro de la plataforma")
     public List<MovieDto> getAll() {
         return movieRepository.getAll();
     }
