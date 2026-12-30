@@ -1,6 +1,7 @@
 package com.mjrs.play.persistence;
 
 import com.mjrs.play.domain.repository.MovieRepository;
+import com.mjrs.play.domain.exception.MovieNoExistsException;
 import com.mjrs.play.domain.exception.MovieAlreadyExistsException;
 import com.mjrs.play.persistence.crud.CrudMovieEntity;
 import com.mjrs.play.persistence.entity.MovieEntity;
@@ -48,7 +49,7 @@ public class MovieEntityRepository implements MovieRepository {
     public MovieDto update(Long id, UpdateMovieDto updateMovieDto) {
         MovieEntity movieEntity = this.crudMovieEntity.findById(id).orElse(null);
         if (movieEntity == null) {
-            return null;
+            throw new MovieNoExistsException(id);
         }
 
         this.movieMapper.updateEntityFromDto(updateMovieDto, movieEntity);
@@ -60,7 +61,7 @@ public class MovieEntityRepository implements MovieRepository {
     @Override
     public boolean delete(Long id) {
         if (!this.crudMovieEntity.existsById(id)) {
-            return false;
+            throw new MovieNoExistsException(id);
         }
         this.crudMovieEntity.deleteById(id);
         return true;
