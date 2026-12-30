@@ -39,6 +39,9 @@ dependencies {
 	implementation 'dev.langchain4j:langchain4j-spring-boot4-starter:1.25.0-beta35'
 	implementation 'dev.langchain4j:langchain4j-google-ai-gemini-spring-boot4-starter:1.25.0-beta35'
 
+	// OpenAPI Documentation
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1'
+
 }
 
 tasks.named('test') {
