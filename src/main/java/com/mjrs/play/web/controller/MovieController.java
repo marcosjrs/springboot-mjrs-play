@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import com.mjrs.play.domain.service.MovieService;
+
+import jakarta.validation.Valid;
+
 import com.mjrs.play.domain.dto.MovieDto;
 import com.mjrs.play.domain.dto.UpdateMovieDto;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -48,13 +51,13 @@ public class MovieController {
     }
 
     @PostMapping
-    public ResponseEntity<MovieDto> add(@RequestBody MovieDto movieDto) {
+    public ResponseEntity<MovieDto> add(@RequestBody @Valid MovieDto movieDto) {
         MovieDto savedMovieDto = this.movieService.save(movieDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedMovieDto);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<MovieDto> update(@PathVariable Long id, @RequestBody UpdateMovieDto updateMovieDto) {
+    public ResponseEntity<MovieDto> update(@PathVariable Long id, @RequestBody @Valid UpdateMovieDto updateMovieDto) {
         MovieDto updatedMovieDto = this.movieService.update(id, updateMovieDto);
         if (updatedMovieDto == null) {
             return ResponseEntity.notFound().build();
