@@ -24,12 +24,24 @@ La aplicación construye una API REST con Spring Boot e integra Gemini mediante 
 
 No publiques API keys en el repositorio ni compartas el valor de credenciales.
 
-Define la variable de entorno antes de iniciar la aplicación:
+Define las variables de entorno antes de iniciar la aplicación:
 
 ```powershell
-$env:GEMINI_API_KEY = "TU_API_KEY"
+$env:API_KEY = "TU_API_KEY"
+$env:DB_URL = "TU_DB_URL"
+$env:DB_USERNAME = "TU_DB_USERNAME"
+$env:DB_PASSWORD = "TU_DB_PASSWORD"
 .\gradlew.bat bootRun
 ```
+
+
+```cmd
+set API_KEY=TU_API_KEY
+set DB_USERNAME=marcos
+set DB_URL=TU_URL_DB
+set DB_PASSWORD=TU_PASS_DB
+java -jar mjrs-play-1.0.0.jar
+``
 
 Para usar el perfil de producción:
 
@@ -37,7 +49,7 @@ Para usar el perfil de producción:
 .\gradlew.bat bootRun --args="--spring.profiles.active=prod"
 ```
 
-El perfil `prod` obtiene la clave desde `GEMINI_API_KEY`. El perfil `with-key` está pensado únicamente para configuración local y no debe versionarse.
+El perfil `prod` obtiene la clave y credenciales desde `API_KEY`, `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`. El perfil `with-key` está pensado únicamente para configuración local y no debe versionarse.
 
 ## Ejecución
 
