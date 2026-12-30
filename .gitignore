@@ -37,3 +37,4 @@ out/
 .vscode/
 NO_SUBIR_AL_REPO.md
 src/main/resources/application-withkey.properties
+.env
